@@ -152,10 +152,10 @@
       ctx.beginPath();
       ctx.roundRect(bx + 3 * u, by + 3 * u, (bw - 6 * u) * frac, 12 * u, 6 * u);
       ctx.fill();
-      ctx.fillStyle = "#ffffff";
+      ctx.fillStyle = p.driftCharge > 1.15 ? "#ff9e2c" : "#ffffff";
       ctx.font = "800 " + 15 * u + "px system-ui, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("DRIFT", W / 2, by - 8 * u);
+      ctx.fillText(p.driftCharge > 1.15 ? "BOOST READY — RELEASE!" : "DRIFT", W / 2, by - 8 * u);
     }
 
     // Centre message with a pop
