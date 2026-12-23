@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Petal Drift GP — Kart Racing</title>
+<meta name="description" content="A complete offline kart racer: two circuits, eight racers, drifting, items and a three-lap grand prix. Pure HTML, CSS and JavaScript, no downloads, no network.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Petal Drift GP kart racing game canvas"></canvas>
+
+<!-- Menu / pause / results overlay; the circuit cruises behind it. -->
+<div id="overlay" class="overlay">
+  <div class="card">
+    <div class="eyebrow">A THREE-LAP KART GRAND PRIX</div>
+    <h1 id="overlay-title">PETAL&nbsp;DRIFT&nbsp;GP</h1>
+    <p id="overlay-sub" class="sub">Eight racers, rainbow item crates and corners made for drifting. Cross the line first — the acorns have other plans.</p>
+
+    <div class="tracks" role="group" aria-label="Choose a circuit">
+      <button type="button" class="track-btn active" data-track="0" aria-pressed="true">
+        <b>🌴 Coral Coast Circuit</b><span>Daytime · palms, grandstands, lighthouse hairpin</span>
+      </button>
+      <button type="button" class="track-btn" data-track="1" aria-pressed="false">
+        <b>🌇 Ember Canyon GP</b><span>Golden hour · cactus switchbacks, violet sky</span>
+      </button>
+    </div>
+
+    <div id="overlay-stats" class="stats" hidden></div>
+
+    <button id="start-btn" type="button">🏁&ensp;Start race</button>
+    <div class="hint" id="overlay-hint">Press <kbd>Enter</kbd> to race · <kbd>1</kbd><kbd>2</kbd> pick a circuit</div>
+
+    <div class="controls">
+      <div><kbd>↑</kbd><kbd>W</kbd><span>accelerate</span></div>
+      <div><kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd><span>steer</span></div>
+      <div><kbd>↓</kbd><kbd>S</kbd><span>brake</span></div>
+      <div><kbd>Shift</kbd><span>hold + steer to drift, release for boost</span></div>
+      <div><kbd>Space</kbd><span>use item</span></div>
+      <div><kbd>Mouse</kbd><span>hold &amp; drag to steer</span></div>
+      <div><kbd>P</kbd> / <kbd>Esc</kbd><span>pause</span></div>
+      <div><kbd>R</kbd><span>restart</span> · <kbd>M</kbd><span>mute</span></div>
+    </div>
+
+    <p class="foot">Grab a <b class="gold">rainbow crate</b> for a Turbo Chili, Banana Peel, Homing Acorn, Bubble Shield or Comet Star.
+      Trailing racers draw stronger items — no lead is safe. Works fully offline, straight from this file.</p>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<!-- Touch pedals, shown on coarse pointers only. -->
+<div id="touch-ui" aria-hidden="true">
+  <div class="touch-left">
+    <button type="button" id="touch-left" class="touch-btn">◀</button>
+    <button type="button" id="touch-right" class="touch-btn">▶</button>
+  </div>
+  <div class="touch-right">
+    <button type="button" id="touch-item" class="touch-btn small">🎁</button>
+    <button type="button" id="touch-drift" class="touch-btn small">💨</button>
+    <button type="button" id="touch-brake" class="touch-btn">▼</button>
+    <button type="button" id="touch-gas" class="touch-btn gas">▲</button>
+  </div>
+</div>
+
+<!-- Classic scripts, one job per file, loaded in dependency order.
+     No modules, so the game also runs when opened as a local file. -->
+<script src="src/config.js"></script>
+<script src="src/track.js"></script>
+<script src="src/sprites.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/input.js"></script>
+<script src="src/race.js"></script>
+<script src="src/render.js"></script>
+<script src="src/hud.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
